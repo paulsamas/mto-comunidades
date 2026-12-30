@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mantenimiento</title>
+<meta name="theme-color" content="#001d3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mantenimiento">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--navy:#003566;--dark:#001d3d;--accent:#ffd60a;--bg:#eef3f9;--card:#fff;--txt:#0b1b2e;--grey:#566a83;--line:#d5deea;--ok:#0f7a4f;--bad:#c22b2b;--warn:#9a5b00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;border-bottom:3px solid var(--accent);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center}
+header h1{font-size:18px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+header a{color:var(--accent);text-decoration:none;font-size:28px;line-height:1;padding:0 6px}
+main{padding:14px;max-width:720px;margin:auto}
+h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--grey);margin:18px 2px 8px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--line));border-radius:12px;padding:12px 14px;margin-bottom:10px;color:inherit;text-decoration:none;width:100%;text-align:left;font:inherit}
+.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
+.muted{color:var(--grey);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:#e4ebf4;margin-right:4px}
+.tag.bad{background:#fbe3e3;color:var(--bad)}.tag.ok{background:#dcf2e8;color:var(--ok)}.tag.warn{background:#fdefd5;color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px}
+button,.btn{font:600 15px system-ui,-apple-system,sans-serif;border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer}
+.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.danger{color:var(--bad)}
+.wide{width:100%;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:var(--txt);background:#fff;border:1px solid var(--line);border-radius:20px;padding:9px 12px;font-weight:600;font-size:14px}
+.tabs a.on{background:var(--navy);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav a,nav button{flex:1;background:none;border:0;border-radius:0;color:#a9bdd6;text-decoration:none;text-align:center;font-size:12px;font-weight:600;padding:9px 0}
+nav a span,nav button span{display:block;font-size:21px}
+nav a.on{color:var(--accent)}
+nav button span{background:var(--accent);color:var(--dark);border-radius:50%;width:34px;height:34px;line-height:32px;margin:-4px auto 0;font-weight:800}
+#modal{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none}
+#modal .in{max-width:720px;margin:auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+label{display:block;font-size:13px;font-weight:700;color:var(--grey);margin:10px 0 4px}
+input,select,textarea{width:100%;font:16px system-ui,-apple-system,sans-serif;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);min-height:44px}
+textarea{min-height:80px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{min-width:0}
+.foto{border:2px dashed var(--line);border-radius:10px;min-height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;color:var(--grey);text-align:center;position:relative}
+.foto img{width:100%;height:170px;object-fit:cover}
+.foto input{position:absolute;inset:0;opacity:0}
+.mini{width:58px;height:58px;object-fit:cover;border-radius:8px}
+canvas.firma{width:100%;height:140px;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none}
+.concepto{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--dark);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;display:none;max-width:90%}
+</style></head><body>
+<header id="head"></header>
+<main id="main"></main>
+<nav id="nav">
+ <a href="#hoy" data-v="hoy"><span>⌂</span>Hoy</a>
+ <a href="#comunidades" data-v="comunidades"><span>▦</span>Comunidades</a>
+ <button id="add" type="button"><span>+</span>Añadir</button>
+ <a href="#horas" data-v="horas"><span>⏱</span>Horas</a>
+ <a href="#ajustes" data-v="ajustes"><span>⚙</span>Ajustes</a>
+</nav>
+<div id="modal"><div class="in" id="box"></div></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
