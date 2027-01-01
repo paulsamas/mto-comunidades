@@ -1,2 +1,2 @@
-{"name":"Mantenimiento","short_name":"Mantenimiento","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#001d3d","theme_color":"#001d3d",
+{"name":"Mantenimiento","short_name":"Mantenimiento","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#1d1e22","theme_color":"#1d1e22",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
